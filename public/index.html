@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AeroDune — North Sinai Sand & Silica Command</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div class="noise-overlay"></div>
+
+  <!-- Fixed Navigation -->
+  <header class="fixed top-0 left-0 right-0 z-50 px-6 md:px-10 py-5 flex items-center justify-between">
+    <a href="#hero" class="font-bold uppercase tracking-[0.3em] text-xs text-[#01472e]">-AERODUNE</a>
+
+    <nav class="nav-pill hidden md:flex items-center gap-7 px-7 py-3">
+      <a href="#corridors" class="label-tracked text-[#01472e] hover:opacity-60 transition">Corridors</a>
+      <a href="#simulator" class="label-tracked text-[#01472e] hover:opacity-60 transition">Simulator</a>
+      <a href="#footer" class="label-tracked text-[#01472e] hover:opacity-60 transition">About</a>
+    </nav>
+
+    <button onclick="openBrief()" class="flex items-center gap-2 bg-[#01472e] text-[#fefae0] px-4 py-2 rounded-full label-tracked forest-shadow">
+      <span>Brief</span>
+      <span id="cartCount" class="bg-white text-[#01472e] w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-bold tracking-normal">0</span>
+    </button>
+  </header>
+
+  <!-- Hero Section (#ccd5ae) -->
+  <section id="hero" class="min-h-screen relative flex flex-col justify-between px-6 md:px-12 pt-32 pb-12 overflow-hidden" style="background: #ccd5ae;">
+    <!-- Floating Organic Parallax Cards -->
+    <img src="https://images.unsplash.com/photo-1509316975850-ff9c5deb0cd9?auto=format&fit=crop&w=500&q=80" alt="North Sinai Dunes"
+         data-speed="0.05" class="parallax float-card w-32 h-40 md:w-48 md:h-60 object-cover absolute top-28 right-8 md:right-20 z-10" />
+    <img src="https://images.unsplash.com/photo-1547234935-80c7145ec969?auto=format&fit=crop&w=500&q=80" alt="Silica Sand"
+         data-speed="-0.05" class="parallax float-card w-28 h-36 md:w-44 md:h-52 object-cover absolute bottom-32 left-6 md:left-16 z-10" style="animation-delay: -2s;" />
+
+    <!-- Massive Staggered Anton Display Title -->
+    <div class="my-auto text-center relative z-20 select-none">
+      <h1 id="heroTitle" class="font-display text-[#01472e]" style="font-size: 23vw;">AERODUNE</h1>
+    </div>
+
+    <!-- Bottom Dual-Column Meta -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-end relative z-20 border-t border-[#01472e]/15 pt-6">
+      <p class="max-w-md text-xs md:text-sm leading-relaxed text-[#01472e]">
+        Geospatial sand encroachment & silica economics command platform engineered for North Sinai corridors, powered by Bagnold saltation flux and Exner mass conservation.
+      </p>
+      <div class="md:text-right label-tracked text-[#01472e] space-y-1">
+        <p>31.132° N / 33.803° E — North Sinai, Egypt</p>
+        <p class="opacity-60">12–18 Edition · Open-Source Prototype</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Corridor Feature Grid (#e9edc9) -->
+  <section id="corridors" class="section-rounded px-6 md:px-12 pt-24 pb-28 -mt-12 relative z-30" style="background: #e9edc9;">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-16 reveal">
+      <h2 class="font-display text-[#01472e]" style="font-size: 15vw;">ZONES</h2>
+      <a href="#simulator" class="w-28 h-28 md:w-36 md:h-36 rounded-full bg-[#01472e] text-[#fefae0] flex items-center justify-center text-center label-tracked forest-shadow hover:scale-105 transition">
+        Launch<br/>Sim
+      </a>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 reveal">
+      <article class="corridor-card">
+        <img src="https://images.unsplash.com/photo-1509316975850-ff9c5deb0cd9?auto=format&fit=crop&w=800&q=80" alt="El-Arish Corridor" />
+        <div class="p-6 absolute top-0 left-0 right-0 flex justify-between text-[#fefae0] label-tracked">
+          <span>El-Arish – Rafah</span>
+          <span>13.5 m/s</span>
+        </div>
+        <div class="corridor-overlay">
+          <button onclick="addCorridor('El-Arish – Rafah', 13.5)" class="corridor-btn">Quick Add to Brief</button>
+        </div>
+      </article>
+
+      <article class="corridor-card">
+        <img src="https://images.unsplash.com/photo-1547234935-80c7145ec969?auto=format&fit=crop&w=800&q=80" alt="Bir al-Abd" />
+        <div class="p-6 absolute top-0 left-0 right-0 flex justify-between text-[#fefae0] label-tracked">
+          <span>Bir al-Abd</span>
+          <span>11.8 m/s</span>
+        </div>
+        <div class="corridor-overlay">
+          <button onclick="addCorridor('Bir al-Abd', 11.8)" class="corridor-btn">Quick Add to Brief</button>
+        </div>
+      </article>
+
+      <article class="corridor-card">
+        <img src="https://images.unsplash.com/photo-1473580044384-7ba9967e16a0?auto=format&fit=crop&w=800&q=80" alt="Al-Maghara Silica" />
+        <div class="p-6 absolute top-0 left-0 right-0 flex justify-between text-[#fefae0] label-tracked">
+          <span>Al-Maghara Silica</span>
+          <span>12.2 m/s</span>
+        </div>
+        <div class="corridor-overlay">
+          <button onclick="addCorridor('Al-Maghara Silica', 12.2)" class="corridor-btn">Quick Add to Brief</button>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Live Physics & Economics Simulator (#fefae0) -->
+  <section id="simulator" class="section-rounded px-6 md:px-12 pt-24 pb-28 -mt-12 relative z-30" style="background: #fefae0;">
+    <div class="max-w-6xl mx-auto reveal">
+      <h2 class="font-display text-[#01472e] mb-12" style="font-size: 12vw;">SIMULATE</h2>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+        <!-- Controls -->
+        <div class="lg:col-span-4 rounded-[2.5rem] p-8 space-y-6 forest-shadow" style="background: #e9edc9;">
+          <div>
+            <div class="flex justify-between label-tracked mb-2">
+              <span>Wind Speed (10m)</span>
+              <span id="windVal">12.0 m/s</span>
+            </div>
+            <input id="wind" type="range" min="4" max="22" step="0.5" value="12" class="w-full" oninput="syncLabels()" />
+          </div>
+
+          <div>
+            <div class="flex justify-between label-tracked mb-2">
+              <span>Duration</span>
+              <span id="daysVal">30 DAYS</span>
+            </div>
+            <input id="days" type="range" min="7" max="180" step="1" value="30" class="w-full" oninput="syncLabels()" />
+          </div>
+
+          <div>
+            <div class="flex justify-between label-tracked mb-2">
+              <span>Windbreak Efficiency</span>
+              <span id="wbVal">25%</span>
+            </div>
+            <input id="wb" type="range" min="0" max="0.75" step="0.05" value="0.25" class="w-full" oninput="syncLabels()" />
+          </div>
+
+          <div>
+            <label class="block label-tracked mb-2">Silica Scenario</label>
+            <select id="scenario" class="w-full bg-[#fefae0] border border-[#01472e]/20 rounded-full px-4 py-3 text-xs uppercase tracking-widest font-bold text-[#01472e]">
+              <option value="conservative">Conservative ($265/t)</option>
+              <option value="base" selected>Base ($335/t)</option>
+              <option value="optimistic">Optimistic ($410/t)</option>
+            </select>
+          </div>
+
+          <button onclick="runSim()" class="w-full py-4 rounded-full bg-[#01472e] text-[#fefae0] label-tracked hover:opacity-90 transition">
+            Run Engine
+          </button>
+        </div>
+
+        <!-- KPIs & Plotly -->
+        <div class="lg:col-span-8 space-y-6">
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+            <div class="rounded-[2rem] p-6 forest-shadow" style="background: #ccd5ae;">
+              <p class="label-tracked opacity-70">Sand Flux</p>
+              <p id="kpiFlux" class="font-display text-4xl mt-2">--</p>
+            </div>
+            <div class="rounded-[2rem] p-6 forest-shadow" style="background: #ccd5ae;">
+              <p class="label-tracked opacity-70">Volume m³/m</p>
+              <p id="kpiVol" class="font-display text-4xl mt-2">--</p>
+            </div>
+            <div class="rounded-[2rem] p-6 forest-shadow" style="background: #ccd5ae;">
+              <p class="label-tracked opacity-70">Reduction</p>
+              <p id="kpiRed" class="font-display text-4xl mt-2">--</p>
+            </div>
+            <div class="rounded-[2rem] p-6 forest-shadow" style="background: #ccd5ae;">
+              <p class="label-tracked opacity-70">Value ($B)</p>
+              <p id="kpiVal" class="font-display text-4xl mt-2">--</p>
+            </div>
+          </div>
+
+          <div class="rounded-[2.5rem] p-6 forest-shadow" style="background: #e9edc9;">
+            <div id="chart" class="w-full h-72"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer (#01472e) -->
+  <footer id="footer" class="section-rounded px-6 md:px-12 pt-24 pb-12 -mt-12 relative z-40" style="background: #01472e; color: #ccd5ae;">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-12 pb-20">
+      <div class="md:col-span-6 space-y-6">
+        <p class="label-tracked">Dispatch & Field Alerts</p>
+        <input type="email" placeholder="YOUR EMAIL ADDRESS"
+               class="w-full bg-transparent border-b border-[#ccd5ae]/40 pb-4 text-sm uppercase tracking-[0.25em] placeholder-[#ccd5ae]/40 focus:outline-none focus:border-[#ccd5ae]" />
+      </div>
+
+      <div class="md:col-span-3 space-y-4">
+        <p class="label-tracked opacity-60">Platform</p>
+        <ul class="space-y-3 font-bold uppercase tracking-[0.2em] text-[11px]">
+          <li><a href="#corridors" class="hover:opacity-70">Corridors</a></li>
+          <li><a href="#simulator" class="hover:opacity-70">Simulator</a></li>
+          <li><a href="https://github.com/mooghanem" target="_blank" class="hover:opacity-70">Source Code</a></li>
+        </ul>
+      </div>
+
+      <div class="md:col-span-3 space-y-4">
+        <p class="label-tracked opacity-60">Science</p>
+        <ul class="space-y-3 font-bold uppercase tracking-[0.2em] text-[11px]">
+          <li><a href="#simulator" class="hover:opacity-70">Bagnold Flux</a></li>
+          <li><a href="#simulator" class="hover:opacity-70">Exner PDE</a></li>
+          <li><a href="#simulator" class="hover:opacity-70">Silica Model</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto border-t border-[#ccd5ae]/20 pt-8 flex flex-col sm:flex-row justify-between gap-4 text-[11px] uppercase tracking-[0.25em] opacity-30">
+      <p>Made by <a href="https://github.com/mooghanem" target="_blank" class="underline hover:opacity-100">Mohamed Khaled</a></p>
+      <p>© 2026 AeroDune Command · Open-Source Prototype</p>
+    </div>
+  </footer>
+
+  <script src="/app.js"></script>
+</body>
+</html>
